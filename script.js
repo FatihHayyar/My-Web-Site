@@ -1,46 +1,37 @@
-let menuIcon=document.querySelector("#menu-icon");
-let navbar=document.querySelector(".navbar");
-menuIcon.onclick=()=>{
-menuIcon.classList.toggle("bx-x");
-navbar.classList.toggle("active");
+// Language: ?lang=en in the link wins, then the visitor's last choice, then German.
+const root = document.documentElement;
+const buttons = document.querySelectorAll(".lang button");
+
+function setLanguage(lang) {
+  root.lang = lang;
+  buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  const title = document.querySelector("title");
+  title.textContent = title.dataset[lang];
 }
 
-
-
-let sections=document.querySelectorAll("section");
-let navLinks=document.querySelectorAll("header nav a");
-
-
-window.onscroll=()=>{
-    sections.forEach(sec=>{
-        let top=window.scrollY;
-        let offset=sec.offsetTop-100;
-        let height=sec.offsetHeight;
-        let id=sec.getAttribute("id")
-        
-        if(top>=offset &&top<offset+height){
-            navLinks.forEach(links=>{
-                links.classList.remove("active");
-                document.querySelector("header nav a[href*=" +id +"]").classList.add("active");
-            });
-            sec.classList.add("show-animate");
-        }
-        else{
-            sec.classList.remove("show-animate");
-        }
-    })
-    let header=document.querySelector("header");
-    header.classList.toggle("sticky",window.scrollY > 100);
-    menuIcon.classList.remove("bx-x");
-navbar.classList.remove("active");
+function savedLanguage() {
+  try { return localStorage.getItem("lang"); } catch { return null; }
 }
 
-const button = document.querySelector('.kayan'); 
+const wanted = new URLSearchParams(location.search).get("lang") || savedLanguage();
+setLanguage(wanted === "en" ? "en" : "de");
 
-button.onclick=()=> {
-    
-    if(document.querySelector(".name").value!=""&&document.querySelector(".email").value!=""&&document.querySelector(".number").value!=""&&document.querySelector(".subject").value!=""){
-        alert("Your message succesfully sent");
-        
-    }
-};
+buttons.forEach(b => b.addEventListener("click", () => {
+  setLanguage(b.dataset.lang);
+  try { localStorage.setItem("lang", b.dataset.lang); } catch { /* private mode */ }
+}));
+
+// Mark the section being read in the navigation.
+const links = [...document.querySelectorAll('.top nav a[href^="#"]')];
+const observer = new IntersectionObserver(entries => {
+  entries.filter(e => e.isIntersecting).forEach(e => {
+    links.forEach(a => {
+      if (a.hash === "#" + e.target.id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  });
+}, { rootMargin: "-30% 0px -60% 0px" });
+links.forEach(a => {
+  const section = document.querySelector(a.hash);
+  if (section) observer.observe(section);
+});
