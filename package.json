@@ -1,0 +1,5 @@
+{
+  "name": "my-web-site",
+  "private": true,
+  "engines": { "node": "26.x" }
+}
