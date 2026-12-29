@@ -73,7 +73,7 @@ h1 { font-size: clamp(2.25rem, 5.2vw, 4rem); line-height: 1.06; letter-spacing: 
 .btn.main { background: var(--accent); color: #fff; }
 .btn.main:hover { background: #173aa5; }
 .portrait { background: #dbe4f7; border-radius: 10px; overflow: hidden; }
-.portrait img { width: 100%; mix-blend-mode: multiply; }
+.portrait img { width: 100%; }
 
 /* Skills, directly below the intro */
 .skills { background: var(--tint); padding-block: clamp(2.5rem, 5vw, 4rem); }

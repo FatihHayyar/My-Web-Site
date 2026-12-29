@@ -35,3 +35,5 @@ links.forEach(a => {
   const section = document.querySelector(a.hash);
   if (section) observer.observe(section);
 });
+// Back at the intro or skills, no section is marked.
+document.querySelectorAll(".intro, .skills").forEach(el => observer.observe(el));
